@@ -5,298 +5,288 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohamed Shaban Salama · Senior Odoo Developer & Software Engineer</title>
 <meta name="description" content="Senior Odoo Developer and Team Leader with 5 years of experience building custom ERP systems, REST and Kafka integrations, and large-scale PostgreSQL migrations.">
-<meta name="theme-color" content="#f7f7fb">
+<meta name="theme-color" content="#F2F4F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap">
 <style>
 :root {
-  --bg: #f7f7fb;
-  --surface: #ffffff;
-  --surface-2: #f0f0f7;
-  --fg: #14131a;
-  --muted: #5c5a68;
-  --line: #e3e2ec;
-  --accent: #6d3fc0;
-  --accent-2: #0ea5a4;
-  --accent-soft: #ece4fb;
-  --shadow: 0 1px 2px rgba(20, 19, 26, .04), 0 8px 24px rgba(20, 19, 26, .06);
-  --code-bg: #15131c;
-  --code-fg: #e9e6f2;
-  --code-dim: #8e88a0;
-  --code-hl: #c9a7ff;
-  --radius: 16px;
-  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --paper: #F2F4F1;
+  --sheet: #FFFFFF;
+  --ink: #102A2C;
+  --muted: #56696A;
+  --rule: #C3CDC9;
+  --rule-soft: #DCE3E0;
+  --green: #0E7C5A;
+  --green-soft: #DDEFE7;
+  --amber: #E9A825;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f0e14;
-    --surface: #18161f;
-    --surface-2: #1f1c28;
-    --fg: #f1eff6;
-    --muted: #a09bb0;
-    --line: #2b2737;
-    --accent: #b99cff;
-    --accent-2: #5fd6d4;
-    --accent-soft: #2a2140;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
-    --code-bg: #0a090e;
-    color-scheme: dark;
+    --paper: #0E1A1B; --sheet: #132425; --ink: #E4ECE8; --muted: #9AAEAA; --rule: #2E4344; --rule-soft: #1E3132;
+    --green: #45C99D; --green-soft: #173A31; --amber: #F0B940; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f0e14; --surface: #18161f; --surface-2: #1f1c28; --fg: #f1eff6; --muted: #a09bb0;
-  --line: #2b2737; --accent: #b99cff; --accent-2: #5fd6d4; --accent-soft: #2a2140;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); --code-bg: #0a090e; color-scheme: dark;
+  --paper: #0E1A1B; --sheet: #132425; --ink: #E4ECE8; --muted: #9AAEAA; --rule: #2E4344; --rule-soft: #1E3132;
+  --green: #45C99D; --green-soft: #173A31; --amber: #F0B940; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 400 16px/1.65 var(--sans);
-  -webkit-font-smoothing: antialiased;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased;
+  padding: 0 max(20px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(20px, env(safe-area-inset-left, 0px));
+  transition: background-color .3s ease, color .3s ease;
 }
-body::before {
-  content: "";
-  position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-  background: var(--bg); z-index: 20;
-}
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.02em; }
-p { margin: 0; }
-ul { margin: 0; padding: 0; list-style: none; }
-.wrap { max-width: 1120px; margin: 0 auto; }
-.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font: 500 13px var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em;
-}
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent-2); border-radius: 2px; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { color: var(--green); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+.ar { font-family: var(--arabic); }
 
-/* Header */
+/* Header ------------------------------------------------------------ */
 .site-header {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(160%) blur(12px);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
-  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10; margin: 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px)));
+  padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-soft);
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--fg); text-decoration: none; }
-.logo-mark {
-  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font: 700 13px var(--mono);
-}
-nav.main { display: flex; align-items: center; gap: 4px; }
-nav.main a {
-  color: var(--muted); font-weight: 500; font-size: 14.5px; padding: 8px 12px; border-radius: 8px; text-decoration: none;
-}
-nav.main a:hover { color: var(--fg); background: var(--surface-2); }
+.wordmark { font: 800 19px/1 var(--display); font-stretch: 115%; text-decoration: none; letter-spacing: -.01em; }
+.wordmark:hover { color: var(--ink); }
+nav.main { display: flex; align-items: center; gap: 2px; }
+nav.main a { font-size: 15px; font-weight: 500; padding: 8px 12px; text-decoration: none; color: var(--muted); border-radius: 6px; }
+nav.main a:hover { color: var(--ink); background: var(--rule-soft); }
 .theme-toggle {
-  margin-left: 6px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--fg); cursor: pointer; display: grid; place-items: center;
+  width: 38px; height: 38px; margin-left: 8px; border-radius: 50%; border: 1px solid var(--rule);
+  background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center;
 }
-.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:hover { border-color: var(--ink); }
 .theme-toggle svg { width: 17px; height: 17px; }
 
-/* Buttons */
+/* Buttons ----------------------------------------------------------- */
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
-  font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--fg); background: var(--surface);
-  text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font: 600 16px var(--body); text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, transform .2s var(--ease);
 }
-.btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { filter: brightness(1.06); color: #fff; }
-.btn svg { width: 16px; height: 16px; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: scale(.98); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: var(--green); border-color: var(--green); color: #fff; }
 
-/* Hero */
-.hero {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center;
-  padding: 80px 0 64px; max-width: 760px;
-}
+/* Hero -------------------------------------------------------------- */
+.hero { padding: 56px 0 0; }
+.hero-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.now { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--muted); }
+.now::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+.hero-top .ar { font-size: 24px; font-weight: 600; color: var(--muted); }
 .hero h1 {
-  font-size: clamp(40px, 6.4vw, 66px); font-weight: 800; margin: 18px 0 14px;
-  background: linear-gradient(120deg, var(--fg) 30%, var(--accent) 110%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font: 850 clamp(46px, 8.2vw, 110px)/.92 var(--display); font-stretch: 112%; letter-spacing: -.035em;
 }
-.role { font-size: clamp(18px, 2.2vw, 22px); font-weight: 600; color: var(--fg); margin-bottom: 16px; }
-.lede { color: var(--muted); font-size: 17px; max-width: 58ch; margin-bottom: 30px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.meta-row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 34px; color: var(--muted); font-size: 14px; }
-.meta-row span { display: inline-flex; align-items: center; gap: 7px; }
-.meta-row svg { width: 15px; height: 15px; color: var(--accent); }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .line span { display: block; }
+.statement { max-width: 40ch; margin-top: 26px; font: 500 clamp(21px, 2.3vw, 27px)/1.4 var(--body); letter-spacing: -.01em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-
-/* Stats */
-.stats {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px;
+/* Career pipeline: the one animated moment of the page */
+.pipeline { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pipeline li { position: relative; }
+.pipeline .bar {
+  position: relative; height: 14px; background: var(--rule-soft); overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%);
 }
-.stat {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px;
-  box-shadow: var(--shadow);
+.pipeline li:first-child .bar { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+.pipeline .bar::after { content: ""; position: absolute; inset: 0; background: var(--green); transform-origin: left; }
+.pipeline li.current .bar::after { background: var(--amber); }
+.pipeline .stage { display: block; margin-top: 14px; font: 700 17px/1.25 var(--display); font-stretch: 105%; }
+.pipeline .when { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pipeline li.current .stage { display: inline-flex; align-items: center; gap: 8px; }
+.pipeline li.current .stage::after {
+  content: "now"; font: 600 12px/1 var(--body); padding: 4px 8px; border-radius: 999px; background: var(--amber); color: #2A1E00;
 }
-.stat b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--fg); line-height: 1; margin-bottom: 8px; }
-.stat b em { font-style: normal; color: var(--accent); }
-.stat span { color: var(--muted); font-size: 14px; }
 
-/* Sections */
-section { padding: 96px 0 0; }
-.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 40px; }
-.sec-head h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; margin-top: 12px; }
-.sec-head p { color: var(--muted); max-width: 48ch; }
+/* Totals row: the key figures, closed with an accounting double rule */
+.totals {
+  margin-top: 72px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 4px double var(--ink);
+}
+.totals div { padding: 22px 20px 20px 0; }
+.totals div + div { padding-left: 20px; border-left: 1px solid var(--rule-soft); }
+.totals b { display: block; font: 850 clamp(36px, 4.4vw, 54px)/1 var(--display); font-stretch: 110%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.totals span { display: block; margin-top: 8px; font-size: 15px; color: var(--muted); max-width: 22ch; }
+
+/* Sections ---------------------------------------------------------- */
+.section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px 64px; padding-top: 112px; }
+.section-head { position: relative; }
+.section-head > div { position: sticky; top: 100px; }
+.section-head h2 { font: 800 clamp(30px, 3.2vw, 40px)/1.05 var(--display); font-stretch: 112%; letter-spacing: -.025em; }
+.section-head p { margin-top: 12px; color: var(--muted); font-size: 16px; max-width: 30ch; }
+.section-body { position: relative; padding-top: 22px; }
+.section-body::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink); transform-origin: left;
+}
 
 /* About */
-.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; }
-.panel {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow);
-}
-.panel p + p { margin-top: 16px; }
-.panel p { color: var(--muted); font-size: 16.5px; }
-.panel strong { color: var(--fg); }
-.sector-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.sector-list span {
-  padding: 7px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--fg); font-size: 14px; font-weight: 500;
-}
-.panel h3 { font-size: 18px; margin-bottom: 16px; }
-.ksa {
-  margin-top: 22px; padding: 16px 18px; border-radius: 12px; border: 1px dashed var(--accent-2);
-  color: var(--fg); font-size: 15px; background: color-mix(in srgb, var(--accent-2) 8%, transparent);
-}
-.ksa b { color: var(--accent-2); }
+.about p + p { margin-top: 18px; }
+.about > p { max-width: 64ch; }
+.about strong { font-weight: 600; }
+.facts { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.facts h3 { font: 700 18px var(--display); font-stretch: 105%; margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; }
+.facts p { color: var(--muted); font-size: 16px; }
 
-/* Timeline */
-.timeline { position: relative; display: grid; gap: 20px; padding-left: 28px; }
-.timeline::before {
-  content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
-  background: linear-gradient(var(--accent), var(--accent-2)); border-radius: 2px;
-}
-.job { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+/* Experience timeline */
+.timeline { position: relative; padding-left: 36px; }
+.timeline::before, .timeline::after { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; }
+.timeline::before { background: var(--rule-soft); }
+.timeline::after { background: var(--green); transform-origin: top; }
+.job { position: relative; padding-bottom: 44px; }
+.job:last-child { padding-bottom: 0; }
 .job::before {
-  content: ""; position: absolute; left: -28px; top: 34px; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--bg); border: 3px solid var(--accent); transform: translateX(-1px);
+  content: ""; position: absolute; left: -36px; top: 8px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--green);
 }
-.job.current::before { background: var(--accent); }
-.job-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px 20px; margin-bottom: 4px; }
-.job h3 { font-size: 22px; }
-.company { color: var(--accent); font-weight: 700; font-size: 16px; }
-.period {
-  font: 500 13px var(--mono); color: var(--muted); padding: 5px 10px; border-radius: 8px; background: var(--surface-2); white-space: nowrap;
-}
-.job.current .period { background: var(--accent-soft); color: var(--accent); }
-.job ul { margin-top: 16px; display: grid; gap: 10px; }
-.job li { position: relative; padding-left: 22px; color: var(--muted); font-size: 15.5px; }
-.job li::before {
-  content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; border-radius: 2px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-}
-.sub-role {
-  margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line);
-}
-.sub-role h4 { font-size: 16px; font-weight: 700; }
-.sub-role .period { display: inline-block; margin: 6px 0 10px; }
+.job.current::before { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 0 5px color-mix(in srgb, var(--amber) 28%, transparent); }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
+.job h3 { font: 800 25px/1.2 var(--display); font-stretch: 108%; letter-spacing: -.015em; }
+.job .org { font-weight: 600; color: var(--green); margin-top: 2px; }
+.dates { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.job ul { margin-top: 14px; display: grid; gap: 8px; max-width: 70ch; }
+.job li { position: relative; padding-left: 20px; color: var(--muted); }
+.job li::before { content: ""; position: absolute; left: 0; top: .78em; width: 9px; height: 2px; background: var(--ink); }
+.role { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; }
+.role h4 { font: 700 18px var(--display); font-stretch: 105%; }
+.role ul { margin-top: 10px; }
 
 /* Projects */
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.project {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
-  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; transition: transform .2s ease, border-color .2s ease;
-}
-.project:hover { transform: translateY(-3px); border-color: var(--accent); }
-.project.wide { grid-column: 1 / -1; }
-.project-tag { font: 500 12px var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-.project h3 { font-size: 22px; }
-.project dl { margin: 0; display: grid; gap: 12px; }
-.project dt { font: 600 12px var(--mono); color: var(--accent-2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
-.project dd { margin: 0; color: var(--muted); font-size: 15.5px; }
-.project .impact dd { color: var(--fg); font-weight: 500; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-.tag { font: 400 12px var(--mono); padding: 4px 9px; border-radius: 6px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.project { padding: 30px 0 34px; border-bottom: 1px solid var(--rule); }
+.project:first-child { padding-top: 6px; }
+.project:last-child { border-bottom: 0; }
+.project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-bottom: 18px; }
+.project h3 { font: 800 clamp(24px, 2.6vw, 31px)/1.12 var(--display); font-stretch: 110%; letter-spacing: -.02em; }
+.domain { font-size: 15px; color: var(--muted); }
+.project.featured h3 { font-size: clamp(28px, 3.4vw, 40px); }
+.project dl { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px 20px; max-width: 78ch; }
+.project dt { font-weight: 600; font-size: 15px; padding-top: 2px; }
+.project dd { color: var(--muted); }
+.project dd.impact { color: var(--ink); font-weight: 500; }
+.project dt.impact-label { color: var(--green); }
+.stack { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; color: var(--muted); }
+.stack li::before { content: "#"; color: var(--green); margin-right: 1px; }
+.project-links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.badge-free { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); margin-left: 10px; vertical-align: middle; }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.skill {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
-}
-.skill-icon {
-  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px;
-  background: var(--accent-soft); color: var(--accent);
-}
-.skill-icon svg { width: 20px; height: 20px; }
-.skill h3 { font-size: 17px; margin-bottom: 8px; }
-.skill p { color: var(--muted); font-size: 15px; }
+.skills { display: grid; grid-template-columns: minmax(0, 1fr); }
+.skills div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--rule-soft); }
+.skills div:first-child { padding-top: 4px; }
+.skills div:last-child { border-bottom: 0; }
+.skills dt { font: 700 19px var(--display); font-stretch: 105%; }
+.skills dd { color: var(--muted); max-width: 64ch; }
 
 /* Education */
-.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.two h3 { font-size: 18px; margin-bottom: 14px; }
-.item { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15.5px; }
-.item:last-child { border-bottom: 0; padding-bottom: 0; }
-.item b { color: var(--fg); display: block; font-weight: 600; }
+.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.edu h3 { font: 700 19px var(--display); font-stretch: 105%; margin-bottom: 14px; }
+.edu li + li { margin-top: 12px; }
+.edu b { display: block; font-weight: 600; }
+.edu span { color: var(--muted); font-size: 16px; }
 
 /* Contact */
-.contact-card {
-  background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, var(--accent-2)) 100%);
-  color: #fff; border-radius: 22px; padding: 56px 48px; position: relative; overflow: hidden;
+.contact {
+  margin-top: 120px; background: var(--ink); color: var(--paper); border-radius: 28px;
+  padding: clamp(40px, 7vw, 88px) clamp(26px, 6vw, 80px); position: relative; overflow: hidden;
 }
-.contact-card::after {
-  content: ""; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%;
-  background: rgba(255,255,255,.12);
+.contact h2 { font: 850 clamp(40px, 7vw, 92px)/.95 var(--display); font-stretch: 112%; letter-spacing: -.035em; max-width: 15ch; }
+.contact p { margin-top: 22px; max-width: 52ch; color: color-mix(in srgb, var(--paper) 78%, transparent); font-size: 18px; }
+.contact .mail {
+  display: inline-block; margin-top: 34px; font: 700 clamp(20px, 3vw, 34px)/1.2 var(--display); font-stretch: 105%;
+  color: var(--paper); text-decoration-color: var(--amber); word-break: break-all;
 }
-.contact-card h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; margin: 12px 0; position: relative; z-index: 1; }
-.contact-card > p { max-width: 52ch; opacity: .9; position: relative; z-index: 1; margin-bottom: 28px; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; align-items: center; }
-.contact-card .eyebrow { color: #fff; }
-.contact-card .eyebrow::before { background: #fff; }
-.btn.light { background: #fff; color: var(--accent); border-color: #fff; }
-.btn.light:hover { color: var(--accent); }
-.btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
-.btn.ghost:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,.1); }
-.copy-status { font: 500 13px var(--mono); opacity: .9; min-width: 60px; }
+.contact .mail:hover { color: var(--amber); }
+.contact-actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.contact .btn { border-color: var(--paper); color: var(--paper); }
+.contact .btn:hover { background: var(--paper); color: var(--ink); }
+.copy-status { font-size: 15px; color: var(--amber); min-height: 1em; }
+.contact .ar { position: absolute; right: clamp(22px, 5vw, 64px); top: clamp(22px, 4vw, 48px); font-size: 20px; color: color-mix(in srgb, var(--paper) 55%, transparent); }
 
-footer {
-  margin-top: 96px; padding: 32px 0 48px; border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px;
-}
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 32px 0 40px; color: var(--muted); font-size: 15px; }
 
-/* Reveal on scroll (only when motion is allowed) */
-.reveal { opacity: 1; transform: none; }
+/* Motion ------------------------------------------------------------
+   One idea: rules are drawn like a ledger being ruled. The hero name rises,
+   the career pipeline fills stage by stage, section rules draw across, and
+   the experience line fills while scrolling. Nothing moves for visitors who
+   prefer reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-}
+  .js .hero h1 .line span { transform: translateY(105%); animation: rise .9s var(--ease) forwards; }
+  .js .hero h1 .line:nth-child(2) span { animation-delay: .12s; }
+  .js .hero-top, .js .statement, .js .hero-actions { opacity: 0; animation: fade .7s ease forwards; }
+  .js .hero-top { animation-delay: .05s; }
+  .js .statement { animation-delay: .45s; }
+  .js .hero-actions { animation-delay: .6s; }
+  .js .pipeline .bar::after { transform: scaleX(0); animation: fill .55s var(--ease) forwards; }
+  .js .pipeline li:nth-child(1) .bar::after { animation-delay: .9s; }
+  .js .pipeline li:nth-child(2) .bar::after { animation-delay: 1.3s; }
+  .js .pipeline li:nth-child(3) .bar::after { animation-delay: 1.7s; }
+  .js .pipeline li:nth-child(4) .bar::after { animation-delay: 2.1s; }
+  .js .pipeline .stage, .js .pipeline .when { opacity: 0; animation: fade .5s ease forwards; }
+  .js .pipeline li:nth-child(1) :is(.stage, .when) { animation-delay: 1.0s; }
+  .js .pipeline li:nth-child(2) :is(.stage, .when) { animation-delay: 1.4s; }
+  .js .pipeline li:nth-child(3) :is(.stage, .when) { animation-delay: 1.8s; }
+  .js .pipeline li:nth-child(4) :is(.stage, .when) { animation-delay: 2.2s; }
+  .js .pipeline li.current .stage::after { animation: ping 1.2s ease 2.7s 2; }
 
-/* Responsive */
+  .js .section-body::before { transform: scaleX(0); transition: transform 1s var(--ease); }
+  .js .section.in .section-body::before { transform: scaleX(1); }
+  .js .totals { border-bottom-color: transparent; transition: border-color .6s ease .3s; }
+  .js .totals.in { border-bottom-color: var(--ink); }
+
+  @supports (animation-timeline: view()) {
+    .js .timeline::after { transform: scaleY(0); animation: grow linear both; animation-timeline: view(); animation-range: entry 20% cover 70%; }
+  }
+  .project, .skills div { transition: background-color .25s ease; }
+}
+@keyframes rise { to { transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes fill { to { transform: scaleX(1); } }
+@keyframes grow { to { transform: scaleY(1); } }
+@keyframes ping { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--amber) 60%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
+
+/* Responsive -------------------------------------------------------- */
 @media (max-width: 980px) {
-  .hero { padding-top: 56px; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about { grid-template-columns: 1fr; }
-  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 88px; }
+  .section-head > div { position: static; }
+  .section-head p { max-width: 52ch; }
 }
 @media (max-width: 760px) {
-  nav.main a:not(.keep) { display: none; }
-  .projects, .two { grid-template-columns: 1fr; }
-  .skills { grid-template-columns: 1fr; }
-  .contact-card { padding: 40px 26px; }
-  .job { padding: 22px; }
-  .timeline { padding-left: 22px; }
-  .job::before { left: -22px; }
-  section { padding-top: 72px; }
-}
-@media (max-width: 480px) {
-  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .stat b { font-size: 28px; }
-  .btn { width: 100%; justify-content: center; }
-  .contact-actions .btn { width: auto; }
+  nav.main a { display: none; }
+  .hero { padding-top: 44px; }
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 6px; margin-top: 48px; }
+  .pipeline li:nth-child(3) .bar { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+  .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 56px; }
+  .totals div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .totals div:nth-child(n+3) { border-top: 1px solid var(--rule-soft); }
+  .facts, .edu { grid-template-columns: minmax(0, 1fr); }
+  .project dl, .skills div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .project dd + dt { margin-top: 10px; }
+  .timeline { padding-left: 30px; }
+  .job::before { left: -30px; }
+  .contact { margin-top: 88px; border-radius: 20px; }
+  .contact .ar { position: static; display: block; margin-bottom: 18px; }
+  .hero-actions .btn, .contact-actions .btn { flex: 1 1 auto; }
 }
 </style>
 </head>
@@ -305,17 +295,13 @@ footer {
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Back to top">
-      <span class="logo-mark">MS</span>
-      <span>Mohamed Shaban</span>
-    </a>
+    <a class="wordmark" href="#top">Mohamed Shaban</a>
     <nav class="main" aria-label="Primary">
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a class="keep btn primary" href="#contact" style="padding:9px 16px;margin-left:6px;color:#fff">Contact</a>
-      <button class="theme-toggle" id="theme" type="button" aria-label="Toggle colour theme">
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="theme" type="button" aria-label="Switch between light and dark theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
     </nav>
@@ -324,283 +310,235 @@ footer {
 
 <main class="wrap" id="top">
 
-  <div class="hero">
-    <div>
-      <span class="eyebrow">Senior Odoo Developer · Team Leader</span>
-      <h1>Mohamed Shaban Salama</h1>
-      <p class="role">Software Engineer | Python &amp; Senior Odoo Developer</p>
-      <p class="lede">I architect and deliver custom Odoo ERP systems, REST and Kafka integrations, and large-scale PostgreSQL migrations. I work directly with clients from discovery to go-live, and I lead the developers who build the solutions.</p>
-      <div class="cta">
-        <a class="btn primary" href="#projects">View projects
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn" href="#contact">Get in touch</a>
-        <a class="btn" href="https://www.linkedin.com/in/muhammed-shaban-29a4a8204/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <div class="meta-row">
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Cairo, Egypt
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          Open to Odoo, Python and backend roles
-        </span>
-      </div>
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-top">
+      <span class="now">Senior Odoo Developer at Business Cube, Cairo</span>
+      <span class="ar" lang="ar" dir="rtl">محمد شعبان سلامة</span>
+    </div>
+    <h1 id="name"><span class="line"><span>Mohamed Shaban</span></span><span class="line"><span>Salama</span></span></h1>
+    <p class="statement">I build the Odoo systems that banks, cinemas and factories run on, from the first requirements call to go-live.</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="#contact">Get in touch</a>
+      <a class="btn" href="#projects">See projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/muhammed-shaban-29a4a8204/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
 
-      </div>
+    <ol class="pipeline" aria-label="Career path">
+      <li><div class="bar"></div><span class="stage">Odoo Intern</span><span class="when">ITSS, Nov 2021</span></li>
+      <li><div class="bar"></div><span class="stage">Odoo Developer</span><span class="when">ITSS, Feb 2022</span></li>
+      <li><div class="bar"></div><span class="stage">Team Leader</span><span class="when">ITSS, Mar 2024</span></li>
+      <li class="current"><div class="bar"></div><span class="stage">Senior Odoo Developer</span><span class="when">Business Cube, Mar 2026</span></li>
+    </ol>
 
-  <div class="stats reveal">
-    <div class="stat"><b>5<em>+</em></b><span>Years building Odoo &amp; backend systems</span></div>
-    <div class="stat"><b>~2<em>TB</em></b><span>Enterprise database migrated</span></div>
-    <div class="stat"><b>8</b><span>Developers led as Team Leader</span></div>
-    <div class="stat"><b>6</b><span>Industries served</span></div>
-  </div>
-
-  <section id="about">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">About</span>
-        <h2>Engineering that holds up in production</h2>
-      </div>
-      <p>From requirements to post-deployment support, I focus on specified, maintainable systems that the business can rely on.</p>
+    <div class="totals">
+      <div><b>5+</b><span>years building Odoo and backend systems</span></div>
+      <div><b>~2 TB</b><span>banking database migrated</span></div>
+      <div><b>8</b><span>developers led as team leader</span></div>
+      <div><b>6</b><span>industries served</span></div>
     </div>
-    <div class="about">
-      <div class="panel reveal">
-        <p><strong>Senior Odoo Developer and Team Leader</strong> with 5 years of experience architecting and delivering custom Odoo ERP solutions, REST and Kafka integrations, and large-scale PostgreSQL migrations.</p>
-        <p>I led a team of 8 developers at ITSS and now own the technical development of client projects at Business Cube. That includes discovery and scoping, turning requirements into specified, production-ready systems, and acting as the technical point of contact on client calls.</p>
-        <p>Across banking, healthcare, construction, real estate, manufacturing and cinema, I bring the same discipline: clear specifications, agreed estimates, and code that a team can maintain.</p>
-      </div>
-      <div class="panel reveal">
-        <h3>Industries</h3>
-        <div class="sector-list">
-          <span>Banking</span><span>Healthcare</span><span>Construction</span><span>Real estate</span><span>Manufacturing</span><span>Cinema</span>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-head"><div>
+      <h2>About</h2>
+      <p>Specified, maintainable systems the business can rely on.</p>
+    </div></div>
+    <div class="section-body about">
+      <p><strong>Senior Odoo Developer and Team Leader</strong> with 5 years of experience architecting and delivering custom Odoo ERP solutions, REST and Kafka integrations, and large-scale PostgreSQL migrations.</p>
+      <p>I led a team of 8 developers at ITSS and now own the technical development of client projects at Business Cube: discovery and scoping, turning requirements into production-ready systems, and acting as the technical point of contact on client calls.</p>
+      <p>Across every industry I bring the same discipline: clear specifications, agreed estimates, and code that a team can maintain.</p>
+      <div class="facts">
+        <div>
+          <h3>Industries</h3>
+          <ul class="chips"><li>Banking</li><li>Healthcare</li><li>Construction</li><li>Real estate</li><li>Manufacturing</li><li>Cinema</li></ul>
         </div>
-        <div class="ksa">
-          <b>KSA specialist:</b> Saudi VAT reporting, closing entries, ZATCA e-invoicing integration and bilingual Arabic/English reports.
+        <div>
+          <h3>Saudi Arabia specialist</h3>
+          <p>Saudi VAT reporting, closing entries, ZATCA e-invoicing integration and bilingual Arabic and English reports.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="experience">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Experience</span>
-        <h2>Where I've worked</h2>
-      </div>
-      <p>Progressed from intern to team leader at ITSS, and now lead client delivery at Business Cube.</p>
-    </div>
-    <div class="timeline">
-      <article class="job current reveal">
-        <div class="job-top">
-          <div>
-            <h3>Senior Odoo Developer</h3>
-            <div class="company">Business Cube</div>
+  <section class="section" id="experience">
+    <div class="section-head"><div>
+      <h2>Experience</h2>
+      <p>From intern to team leader at ITSS, now leading client delivery at Business Cube.</p>
+    </div></div>
+    <div class="section-body">
+      <div class="timeline">
+        <article class="job current">
+          <div class="job-head">
+            <div><h3>Senior Odoo Developer</h3><div class="org">Business Cube</div></div>
+            <span class="dates">Mar 2026 to now</span>
           </div>
-          <span class="period">Mar 2026 – Present</span>
-        </div>
-        <ul>
-          <li>Own the technical development of client projects end to end: requirements discovery, functional and technical specifications, agreed scope and estimates, and go-live and post-deployment support.</li>
-          <li>Act as the technical point of contact for clients, joining calls to diagnose root causes and deliver solutions.</li>
-          <li>Architect custom Odoo modules, workflow automations and integrations for clients in banking, cinema, manufacturing and healthcare.</li>
-          <li>Deliver KSA compliance solutions: VAT closing entries, ZATCA e-invoicing integration and bilingual reports.</li>
-          <li>Design and build REST API integrations with external systems within agile planning.</li>
-        </ul>
-      </article>
+          <ul>
+            <li>Own the technical development of client projects end to end: requirements discovery, functional and technical specifications, agreed scope and estimates, go-live and post-deployment support.</li>
+            <li>Act as the technical point of contact for clients, joining calls to diagnose root causes and deliver solutions.</li>
+            <li>Architect custom Odoo modules, workflow automations and integrations for clients in banking, cinema, manufacturing and healthcare.</li>
+            <li>Deliver Saudi compliance solutions: VAT closing entries, ZATCA e-invoicing integration and bilingual reports.</li>
+            <li>Design and build REST API integrations with external systems within agile planning.</li>
+          </ul>
+        </article>
 
-      <article class="job reveal">
-        <div class="job-top">
-          <div>
-            <h3>ITSS</h3>
-            <div class="company">Nov 2021 – Feb 2026 · Progressed from Intern to Team Leader</div>
+        <article class="job">
+          <div class="job-head">
+            <div><h3>ITSS</h3><div class="org">Intern to Team Leader in 4 years</div></div>
+            <span class="dates">Nov 2021 to Feb 2026</span>
           </div>
-          <span class="period">4+ years</span>
-        </div>
+          <div class="role">
+            <div class="role-head"><h4>Team Leader, Odoo Development</h4><span class="dates">Mar 2024 to Feb 2026</span></div>
+            <ul>
+              <li>Led a team of 8 Odoo developers across client projects, owning delivery timelines, resource allocation and release quality.</li>
+              <li>Set engineering standards through code reviews, modular architecture and reusable components.</li>
+              <li>Introduced agile practices, mentored junior developers, and translated stakeholder requirements into scalable designs.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <div class="role-head"><h4>Odoo Developer</h4><span class="dates">Feb 2022 to Feb 2024</span></div>
+            <ul>
+              <li>Built and customized Odoo modules to client requirements, working with functional consultants on technical specifications.</li>
+              <li>Integrated third-party applications through REST APIs and web services.</li>
+              <li>Stabilized modules by debugging and fixing issues; wrote unit tests, technical documentation and user manuals.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <div class="role-head"><h4>Odoo Intern</h4><span class="dates">Nov 2021 to Jan 2022</span></div>
+            <ul><li>Completed a 3-month internship, then converted to a full-time developer role.</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        <div class="sub-role">
-          <h4>Team Leader, Odoo Development</h4>
-          <span class="period">Mar 2024 – Feb 2026</span>
-          <ul>
-            <li>Led a team of 8 Odoo developers across client projects, owning delivery timelines, resource allocation and release quality.</li>
-            <li>Set engineering standards through code reviews, modular architecture and reusable components.</li>
-            <li>Introduced agile practices, mentored junior developers, and translated stakeholder requirements into scalable designs.</li>
-          </ul>
-        </div>
+  <section class="section" id="projects">
+    <div class="section-head"><div>
+      <h2>Projects</h2>
+      <p>The challenge, what I delivered, and the result.</p>
+    </div></div>
+    <div class="section-body">
+      <article class="project featured">
+        <div class="project-head"><h3>Barq Banking System</h3><span class="domain">Banking, Saudi Arabia</span></div>
+        <dl>
+          <dt>Challenge</dt><dd>Migrate the platform's Odoo database (~2 TB) with strict data integrity and performance requirements, and deliver biometric functionality for a banking system with a large user base.</dd>
+          <dt>Solution</dt><dd>Owned the migration through to delivery: PostgreSQL optimization, performance tuning and integrity validation, with a full test migration before the live cutover. Built the fingerprint (biometric) API.</dd>
+          <dt class="impact-label">Result</dt><dd class="impact">Test migration completed in 1 month and live cutover in 15 days. The client recently added 200 more users.</dd>
+        </dl>
+        <ul class="stack"><li>PostgreSQL</li><li>Migration</li><li>REST API</li><li>Biometrics</li></ul>
+      </article>
 
-        <div class="sub-role">
-          <h4>Odoo Developer</h4>
-          <span class="period">Feb 2022 – Feb 2024</span>
-          <ul>
-            <li>Built and customized Odoo modules to client requirements, working with functional consultants on technical specifications.</li>
-            <li>Integrated third-party applications through REST APIs and web services.</li>
-            <li>Stabilized modules by debugging and fixing issues; wrote unit tests, technical documentation and user manuals.</li>
-          </ul>
+      <article class="project featured">
+        <div class="project-head"><h3>Lawyer Case Management<span class="badge-free">Free app</span></h3><span class="domain">Legal, Odoo 18</span></div>
+        <dl>
+          <dt>Challenge</dt><dd>Law firms track cases, hearing dates, appeal deadlines and powers of attorney in spreadsheets and paper files, so dates slip and clients keep calling for updates.</dd>
+          <dt>Solution</dt><dd>Built and published a free Odoo 18 app: a postponement wizard that schedules the next hearing and emails the client, legal deadlines computed from the judgment date, power-of-attorney expiry tracking, fee invoicing from real payments, a client portal, a mobile web app for lawyers and a full Arabic translation.</dd>
+          <dt class="impact-label">Result</dt><dd class="impact">Available on the Odoo Apps store for any firm to install, with 33 automated tests covering access rules, the portal, invoicing and reminders in English and Arabic.</dd>
+        </dl>
+        <ul class="stack"><li>Odoo 18</li><li>OWL</li><li>Portal</li><li>Accounting</li><li>Arabic RTL</li></ul>
+        <div class="project-links">
+          <a class="btn solid" href="https://apps.odoo.com/apps/modules/18.0/lawyer_case_management" target="_blank" rel="noopener">Open on Odoo Apps</a>
+          <a class="btn" href="https://github.com/mo-shaban/Lawyer-Management" target="_blank" rel="noopener">View source on GitHub</a>
         </div>
+      </article>
 
-        <div class="sub-role">
-          <h4>Odoo Intern</h4>
-          <span class="period">Nov 2021 – Jan 2022</span>
-          <ul>
-            <li>Completed a 3-month internship, then converted to a full-time developer role.</li>
-          </ul>
-        </div>
+      <article class="project">
+        <div class="project-head"><h3>ZATCA E-Invoicing Middleware API</h3><span class="domain">Compliance, Odoo 18</span></div>
+        <dl>
+          <dt>Challenge</dt><dd>Connect Odoo to an external ZATCA middleware for e-invoicing compliance.</dd>
+          <dt>Solution</dt><dd>Built REST endpoints that let the middleware pull invoice JSON and push back reporting and clearance results.</dd>
+          <dt class="impact-label">Result</dt><dd class="impact">Reporting and clearance results are returned to Odoo through the API.</dd>
+        </dl>
+        <ul class="stack"><li>Odoo 18</li><li>ZATCA</li><li>REST API</li></ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head"><h3>ShoppingGate Kafka Services</h3><span class="domain">Event-driven systems</span></div>
+        <dl>
+          <dt>Challenge</dt><dd>Process high-volume message flows across multiple business domains.</dd>
+          <dt>Solution</dt><dd>Developed 4 Kafka-based services handling high-volume streams in food orders, hotel, flight and e-commerce domains, using asynchronous processing.</dd>
+          <dt class="impact-label">Result</dt><dd class="impact">Asynchronous processing of high-throughput event streams across systems.</dd>
+        </dl>
+        <ul class="stack"><li>Apache Kafka</li><li>Event-driven</li><li>Python</li></ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head"><h3>Property Management System</h3><span class="domain">Real estate, Odoo</span></div>
+        <dl>
+          <dt>Challenge</dt><dd>Manage properties, tenants, leases and maintenance requests in a single system.</dd>
+          <dt>Solution</dt><dd>Built a custom Odoo module with dedicated models, views and workflows, plus a website integrated with the backend.</dd>
+          <dt class="impact-label">Result</dt><dd class="impact">Automated rent reminders and late-fee calculation, improving rent collection efficiency.</dd>
+        </dl>
+        <ul class="stack"><li>Odoo</li><li>QWeb</li><li>Website</li></ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head"><h3>More client systems</h3><span class="domain">Additional delivery</span></div>
+        <dl>
+          <dt>Scope</dt><dd>Cinema management system for Cinema House (Riyadh). Custom HR module with employee records, attendance and payroll, integrated with existing Odoo apps. Tailored systems for a construction company, an autism center and a red brick manufacturer. Odoo payment integrations for a client project.</dd>
+        </dl>
+        <ul class="stack"><li>Odoo</li><li>HR</li><li>Manufacturing</li><li>Payments</li></ul>
       </article>
     </div>
   </section>
 
-  <section id="projects">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Projects</span>
-        <h2>Selected work</h2>
-      </div>
-      <p>Each project below shows the challenge, the solution I delivered and the measurable outcome.</p>
-    </div>
-
-    <div class="projects">
-      <article class="project wide reveal">
-        <span class="project-tag">Banking · Saudi Arabia</span>
-        <h3>Barq Banking System</h3>
-        <dl>
-          <div><dt>Challenge</dt><dd>Migrate the platform's Odoo database (~2 TB) with strict data integrity and performance requirements, and deliver biometric functionality for a banking system with a large user base.</dd></div>
-          <div><dt>Solution</dt><dd>Owned the migration through to delivery: PostgreSQL optimization, performance tuning and integrity validation, with a full test migration before the live cutover. Built the fingerprint (biometric) API.</dd></div>
-          <div class="impact"><dt>Impact</dt><dd>Test migration completed in 1 month and live cutover in 15 days. The client recently added 200 more users.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Migration</span><span class="tag">REST API</span><span class="tag">Biometrics</span></div>
-      </article>
-
-      <article class="project reveal">
-        <span class="project-tag">Compliance · Odoo 18</span>
-        <h3>ZATCA E-Invoicing Middleware API</h3>
-        <dl>
-          <div><dt>Challenge</dt><dd>Connect Odoo to an external ZATCA middleware for e-invoicing compliance.</dd></div>
-          <div><dt>Solution</dt><dd>Built REST endpoints that let the middleware pull invoice JSON and push back reporting and clearance results.</dd></div>
-          <div class="impact"><dt>Impact</dt><dd>Reporting and clearance results are returned to Odoo through the API.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">Odoo 18</span><span class="tag">ZATCA</span><span class="tag">REST API</span></div>
-      </article>
-
-      <article class="project reveal">
-        <span class="project-tag">Event-driven · Kafka</span>
-        <h3>ShoppingGate Kafka Services</h3>
-        <dl>
-          <div><dt>Challenge</dt><dd>Process high-volume message flows across multiple business domains.</dd></div>
-          <div><dt>Solution</dt><dd>Developed 4 Kafka-based services handling high-volume streams in food orders, hotel, flight and e-commerce domains, using asynchronous processing.</dd></div>
-          <div class="impact"><dt>Impact</dt><dd>Enabled asynchronous processing of high-throughput event streams across systems.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">Apache Kafka</span><span class="tag">Event-driven</span><span class="tag">Python</span></div>
-      </article>
-
-      <article class="project reveal">
-        <span class="project-tag">Real estate · Odoo</span>
-        <h3>Property Management System</h3>
-        <dl>
-          <div><dt>Challenge</dt><dd>Manage properties, tenants, leases and maintenance requests in a single system.</dd></div>
-          <div><dt>Solution</dt><dd>Built a custom Odoo module with dedicated models, views and workflows, plus a website integrated with the backend.</dd></div>
-          <div class="impact"><dt>Impact</dt><dd>Automated rent reminders and late-fee calculation, improving rent collection efficiency.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">Odoo</span><span class="tag">QWeb</span><span class="tag">Website</span></div>
-      </article>
-
-      <article class="project reveal">
-        <span class="project-tag">Additional delivery</span>
-        <h3>More Client Systems</h3>
-        <dl>
-          <div><dt>Scope</dt><dd>Cinema management system for Cinema House (Riyadh). Custom HR module with employee records, attendance and payroll, integrated with existing Odoo apps. Tailored systems for a construction company, an autism center and a red brick manufacturer. Odoo payment integrations for a client project.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">Odoo</span><span class="tag">HR</span><span class="tag">Manufacturing</span><span class="tag">Payments</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Skills</span>
-        <h2>Technical toolkit</h2>
-      </div>
+  <section class="section" id="skills">
+    <div class="section-head"><div>
+      <h2>Skills</h2>
       <p>The tools I use to design, build and ship software.</p>
-    </div>
-    <div class="skills">
-      <div class="skill reveal">
-        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></div>
-        <h3>Odoo</h3>
-        <p>Odoo 13 to 18 custom modules, ORM, QWeb PDF reports, wizards, workflows, automation, portal and website. Working experience with Odoo 19 and 20.</p>
-      </div>
-      <div class="skill reveal">
-        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-        <h3>Languages</h3>
-        <p>Python, SQL, XML, JavaScript (Odoo web).</p>
-      </div>
-      <div class="skill reveal">
-        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
-        <h3>Data</h3>
-        <p>PostgreSQL large-scale migration, query and performance tuning, data integrity validation.</p>
-      </div>
-      <div class="skill reveal">
-        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.6 7.4 15.4 16.6M8.8 6h6.4"/></svg></div>
-        <h3>Integration</h3>
-        <p>REST APIs, third-party and payment integrations, Apache Kafka event-driven architecture, biometric (fingerprint) API.</p>
-      </div>
-      <div class="skill reveal">
-        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg></div>
-        <h3>KSA &amp; Accounting</h3>
-        <p>VAT reporting, closing journal entries, ZATCA e-invoicing integration, analytic distribution.</p>
-      </div>
-      <div class="skill reveal">
-        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14c2.8 0 5 2.2 5 5"/></svg></div>
-        <h3>Leadership &amp; DevOps</h3>
-        <p>Team leadership, code review, mentoring, estimation, agile delivery. Git, Docker, Linux, deployment and release practices.</p>
-      </div>
+    </div></div>
+    <div class="section-body">
+      <dl class="skills">
+        <div><dt>Odoo</dt><dd>Odoo 13 to 18 custom modules, ORM, QWeb PDF reports, wizards, workflows, automation, portal and website. Working experience with Odoo 19 and 20.</dd></div>
+        <div><dt>Languages</dt><dd>Python, SQL, XML, JavaScript (Odoo web).</dd></div>
+        <div><dt>Data</dt><dd>Large-scale PostgreSQL migration, query and performance tuning, data integrity validation.</dd></div>
+        <div><dt>Integration</dt><dd>REST APIs, third-party and payment integrations, Apache Kafka event-driven architecture, biometric (fingerprint) API.</dd></div>
+        <div><dt>Saudi accounting</dt><dd>VAT reporting, closing journal entries, ZATCA e-invoicing integration, analytic distribution.</dd></div>
+        <div><dt>Leadership and DevOps</dt><dd>Team leadership, code review, mentoring, estimation, agile delivery. Git, Docker, Linux, deployment and release practices.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section id="education">
-    <div class="sec-head reveal">
+  <section class="section" id="education">
+    <div class="section-head"><div>
+      <h2>Education</h2>
+    </div></div>
+    <div class="section-body edu">
       <div>
-        <span class="eyebrow">Education</span>
-        <h2>Background</h2>
+        <h3>Degree</h3>
+        <ul><li><b>B.Sc. in Computer Science</b><span>Faculty of Computers and Artificial Intelligence, Beni-Suef University, 2021</span></li></ul>
       </div>
-    </div>
-    <div class="two">
-      <div class="panel reveal">
-        <h3>Education</h3>
-        <div class="item"><b>B.Sc., Computer Science</b>Faculty of Computers and Artificial Intelligence, Beni-Suef University · 2021</div>
-      </div>
-      <div class="panel reveal">
-        <h3>Certifications &amp; Languages</h3>
-        <div class="item"><b>Complete Python Programming</b>Certificate</div>
-        <div class="item"><b>SQL Programming Essentials</b>Immersive Training · 2022</div>
-        <div class="item"><b>Additional</b>Dart Programming with Null Safety · Programming for Everybody (Coursera) · Participant, 4th Annual Student Research Competition (AUE)</div>
-        <div class="item"><b>Languages</b>Arabic (native) · English (written and spoken)</div>
+      <div>
+        <h3>Certifications and languages</h3>
+        <ul>
+          <li><b>Complete Python Programming</b><span>Certificate</span></li>
+          <li><b>SQL Programming Essentials</b><span>Immersive Training, 2022</span></li>
+          <li><b>More courses</b><span>Dart Programming with Null Safety; Programming for Everybody (Coursera); participant in the 4th Annual Student Research Competition (AUE)</span></li>
+          <li><b>Languages</b><span>Arabic (native), English (written and spoken)</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="contact-card reveal">
-      <span class="eyebrow">Contact</span>
-      <h2>Let's build something reliable</h2>
-      <p>I'm open to Odoo, Python and backend roles, and to discussing projects where clear requirements and solid engineering matter.</p>
-      <div class="contact-actions">
-        <a class="btn light" href="mailto:mohamedshabansalama67@gmail.com">Email me</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/muhammed-shaban-29a4a8204/" target="_blank" rel="noopener">LinkedIn</a>
-        <button class="btn ghost" id="copy-email" type="button" data-email="mohamedshabansalama67@gmail.com">Copy email</button>
-        <span class="copy-status" id="copy-status" aria-live="polite"></span>
-      </div>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <span class="ar" lang="ar" dir="rtl">يسعدني التواصل</span>
+    <h2 id="contact-title">Let's build something reliable</h2>
+    <p>I'm open to Odoo, Python and backend roles, and to projects where clear requirements and solid engineering matter.</p>
+    <a class="mail" href="mailto:mohamedshabansalama67@gmail.com">mohamedshabansalama67@gmail.com</a>
+    <div class="contact-actions">
+      <button class="btn" id="copy-email" type="button" data-email="mohamedshabansalama67@gmail.com">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/muhammed-shaban-29a4a8204/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="copy-status" id="copy-status" aria-live="polite"></span>
     </div>
   </section>
 
   <footer>
-    <span>Mohamed Shaban Salama · Software Engineer</span>
+    <span>Mohamed Shaban Salama, Software Engineer</span>
     <span>Cairo, Egypt</span>
   </footer>
 </main>
 
 <script>
-// Theme toggle: remembers the choice for this browser, falls back to system preference.
+// Theme toggle: remembers the choice for this browser, falls back to the system preference.
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById('theme');
@@ -616,10 +554,10 @@ footer {
   });
 })();
 
-// Scroll reveal, only when the visitor has not asked for reduced motion.
+// Draw section rules and the totals line when they come into view.
 (function () {
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var items = document.querySelectorAll('.section, .totals');
+  if (!('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
     return;
   }
@@ -627,7 +565,7 @@ footer {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.15 });
   items.forEach(function (el) { io.observe(el); });
 })();
 
@@ -637,7 +575,7 @@ footer {
   var status = document.getElementById('copy-status');
   btn.addEventListener('click', function () {
     var email = btn.getAttribute('data-email');
-    function ok() { status.textContent = 'Copied!'; setTimeout(function () { status.textContent = ''; }, 1800); }
+    function ok() { btn.textContent = 'Email copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
     function fail() { status.textContent = email; }
     try { navigator.clipboard.writeText(email).then(ok, fail); } catch (e) { fail(); }
   });
